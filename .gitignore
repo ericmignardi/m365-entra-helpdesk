@@ -1,0 +1,9 @@
+# Secrets and exports: never commit
+.env
+*password*
+*recovery-code*
+# Raw exports from the tenant (sign-in logs, audit logs, message traces, user lists)
+exports/
+*.log
+# Cloud Sync installer
+*.exe
