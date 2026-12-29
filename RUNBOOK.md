@@ -9,14 +9,14 @@ Step-by-step build plan. **You do every step yourself.** Each step has a check (
 
 ## The one-month plan
 
-| Trial days | Work |
-|---|---|
+| Trial days   | Work                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------ |
 | Before day 1 | Phase 0 here **and** Phase 0 in the Intune project (free disk space, build CLIENT02) |
-| 1–6 | Phases 1–5 here |
-| 7–12 | Phase 6 (tickets) and Phase 7 (wrap up) here |
-| 13–25 | Intune project |
-| 26–28 | Buffer, missing screenshots. This is tight at 3–4 hours a day, so protect these days |
-| 28–29 | Phase 8 here: shut the tenant down cleanly |
+| 1–6          | Phases 1–5 here                                                                      |
+| 7–12         | Phase 6 (tickets) and Phase 7 (wrap up) here                                         |
+| 13–25        | Intune project                                                                       |
+| 26–28        | Buffer, missing screenshots. This is tight at 3–4 hours a day, so protect these days |
+| 28–29        | Phase 8 here: shut the tenant down cleanly                                           |
 
 Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → M365-003. Keep onboarding, MFA, message trace, compromised account and offboarding; they give you the strongest interview stories.
 
@@ -35,41 +35,41 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ### Lab values
 
-| Item | Value |
-|---|---|
-| Tenant name | `__________.onmicrosoft.com` (for example `bayviewfab`; it can't be renamed later) |
-| Trial start / end | `__________` / `__________` |
-| Recurring billing off? | ☐ Date: `__________` |
-| Sign-up Global Administrator | `itadmin@<tenant>` |
-| Emergency access account | `breakglass@<tenant>` |
-| Daily admin account | `adm-emignardi@<tenant>` (cloud-only) |
-| Everyday account | `emignardi@<tenant>` (synced) |
-| Licence group | `SG-M365-BusinessPremium` |
-| Shared mailbox / list | `quotes@<tenant>` / `shopfloor@<tenant>` |
+| Item                         | Value                                                                              |
+| ---------------------------- | ---------------------------------------------------------------------------------- |
+| Tenant name                  | `__________.onmicrosoft.com` (for example `bayviewfab`; it can't be renamed later) |
+| Trial start / end            | `__________` / `__________`                                                        |
+| Recurring billing off?       | ☐ Date: `__________`                                                               |
+| Sign-up Global Administrator | `itadmin@<tenant>`                                                                 |
+| Emergency access account     | `breakglass@<tenant>`                                                              |
+| Daily admin account          | `adm-emignardi@<tenant>` (cloud-only)                                              |
+| Everyday account             | `emignardi@<tenant>` (synced)                                                      |
+| Licence group                | `SG-M365-BusinessPremium`                                                          |
+| Shared mailbox / list        | `quotes@<tenant>` / `shopfloor@<tenant>`                                           |
 
-| Portal | Address |
-|---|---|
-| Microsoft 365 admin center | `admin.microsoft.com` |
-| Entra admin center | `entra.microsoft.com` |
-| Exchange admin center | `admin.exchange.microsoft.com` |
-| Defender portal | `security.microsoft.com` |
-| Teams / SharePoint admin | `admin.teams.microsoft.com` / from the Microsoft 365 admin center |
+| Portal                     | Address                                                           |
+| -------------------------- | ----------------------------------------------------------------- |
+| Microsoft 365 admin center | `admin.microsoft.com`                                             |
+| Entra admin center         | `entra.microsoft.com`                                             |
+| Exchange admin center      | `admin.exchange.microsoft.com`                                    |
+| Defender portal            | `security.microsoft.com`                                          |
+| Teams / SharePoint admin   | `admin.teams.microsoft.com` / from the Microsoft 365 admin center |
 
 ---
 
 ## Phase 0: Prep (before the trial starts) · ~1 day
 
-- [ ] Finish **Phase 0 of the Intune project** too, so CLIENT02 is waiting when you need it
-- [ ] Create a **public** GitHub repo `m365-entra-helpdesk`. `git init` here and add the remote. First commit: `Initial plan`
-- [ ] Boot DC01 and run Windows Update. Clean up AD users if anything changed since the Snipe-IT project:
+- [x] Finish **Phase 0 of the Intune project** too, so CLIENT02 is waiting when you need it
+- [x] Create a **public** GitHub repo `m365-entra-helpdesk`. `git init` here and add the remote. First commit: `Initial plan`
+- [x] Boot DC01 and run Windows Update. Clean up AD users if anything changed since the Snipe-IT project:
   ```powershell
   Get-ADUser -Filter * -SearchBase "OU=Bayview,DC=bayview,DC=internal" -Properties Department,Title,mail |
     Select-Object Name,SamAccountName,Enabled,Department,Title,mail,DistinguishedName | Format-Table -AutoSize
   ```
-- [ ] Shut down → snapshot **`DC01-pre-m365`** (delete an old non-`lab-complete` one first if you're at 2)
-- [ ] Install Microsoft Authenticator on your phone
-- [ ] In Edge or Chrome create two profiles: **Bayview Admin** and **Bayview User**. Mixing accounts in one profile causes confusing sign-in problems.
-- [ ] Read all 10 tickets once
+- [x] Shut down → snapshot **`DC01-pre-m365`** (delete an old non-`lab-complete` one first if you're at 2)
+- [x] Install Microsoft Authenticator on your phone
+- [x] In Edge or Chrome create two profiles: **Bayview Admin** and **Bayview User**. Mixing accounts in one profile causes confusing sign-in problems.
+- [x] Read all 10 tickets once
 - ✔ You have a run of about 4 weeks with 3–4 hours most days. If not, wait to start the trial.
 
 ---
@@ -117,13 +117,13 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ## Phase 2: Sync Active Directory to Entra ID · ~1–1.5 days
 
-**The idea:** AD stays the *source of authority*. Staff keep one username and password, and changes flow from DC01 to the cloud.
+**The idea:** AD stays the _source of authority_. Staff keep one username and password, and changes flow from DC01 to the cloud.
 
 ### 2.1 Install the agent on DC01
 
 - [ ] Sign in to `entra.microsoft.com` **as `itadmin`** (needs at least Hybrid Identity Administrator) → **Entra Connect → Cloud Sync → Agents → Download on-premises agent**
 - [ ] Copy it to DC01 and run it as `BAYVIEW\adm-emignardi`. Sign in as `itadmin`, choose **Create gMSA**, add the domain `bayview.internal`, Confirm.
-- ✔ Portal: the agent is **active**. DC01 → `services.msc`: *Microsoft Azure AD Connect Provisioning Agent* and its *Updater* are **Running**.
+- ✔ Portal: the agent is **active**. DC01 → `services.msc`: _Microsoft Azure AD Connect Provisioning Agent_ and its _Updater_ are **Running**.
 - 📸 `p2-01-agent-active.png`
 
 ### 2.2 Configure what syncs
@@ -170,7 +170,7 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 - [ ] Admin center → **Billing → Licenses → Microsoft 365 Business Premium → Groups** → assign to that group
 - ✔ Each user's licence shows as inherited from the group. After a few minutes, mailboxes exist.
 - [ ] Exchange admin center:
-  - [ ] Shared mailbox **`quotes`**: Sarah and Priya get **Read and manage (Full Access)** *and* **Send as**
+  - [ ] Shared mailbox **`quotes`**: Sarah and Priya get **Read and manage (Full Access)** _and_ **Send as**
   - [ ] Distribution list **`shopfloor`**: Mike (owner), Dan
 - [ ] Teams: create the team **Bayview Quotes** (Sarah owner; Priya and Karen members), channels `Quotes` and `Customer drawings`. Upload 2–3 made-up files, including `Quote-Tracker.xlsx`, and edit it a few times so it has version history.
 - [ ] Send a test email from your personal address to `schen@` and to `quotes@`, and reply to each
@@ -189,12 +189,12 @@ Do this as `itadmin`, and keep a second browser signed in as `breakglass` while 
 - [ ] Entra → Overview → Properties → **Security defaults → Disabled** (reason: using Conditional Access). Go straight on to the next step, because the tenant is less protected in between.
 - [ ] Create these Conditional Access policies. **Exclude `breakglass` from all of them. Set each to Report-only first.**
 
-| Policy | Users | Condition | Control |
-|---|---|---|---|
-| `BAY-CA01 MFA for admins` | Admin directory roles | All resources | Require MFA |
-| `BAY-CA02 MFA for all staff` | All users | All resources | Require MFA |
-| `BAY-CA03 Block legacy auth` | All users | Client apps: Exchange ActiveSync + Other | Block |
-| `BAY-CA04 Allowed countries` | `kwalsh` only (pilot) | Any location except the named location **Allowed countries** (Canada) | Block |
+| Policy                       | Users                 | Condition                                                             | Control     |
+| ---------------------------- | --------------------- | --------------------------------------------------------------------- | ----------- |
+| `BAY-CA01 MFA for admins`    | Admin directory roles | All resources                                                         | Require MFA |
+| `BAY-CA02 MFA for all staff` | All users             | All resources                                                         | Require MFA |
+| `BAY-CA03 Block legacy auth` | All users             | Client apps: Exchange ActiveSync + Other                              | Block       |
+| `BAY-CA04 Allowed countries` | `kwalsh` only (pilot) | Any location except the named location **Allowed countries** (Canada) | Block       |
 
 - [ ] Use the **What If** tool for Sarah, `adm-emignardi` and `breakglass`
 - [ ] Sign in as Sarah, then open her entry in **Sign-in logs → Report-only** and confirm the result you expected
@@ -256,7 +256,7 @@ Do this **2–3 days before** the trial ends.
 - [ ] Both repos have every screenshot you need. Assume you can't get back in afterwards.
 - [ ] Billing → Your products: recurring billing is still **Off** and no other product shows a renewal date
 - [ ] Entra → Cloud Sync → **delete the configuration**
-- [ ] DC01 → uninstall the *Microsoft Azure AD Connect Provisioning Agent* and its updater, then `Get-ADServiceAccount -Filter *` and remove `provAgentgMSA`
+- [ ] DC01 → uninstall the _Microsoft Azure AD Connect Provisioning Agent_ and its updater, then `Get-ADServiceAccount -Filter *` and remove `provAgentgMSA`
 - [ ] Remove lab accounts from Microsoft Authenticator
 - ✔ On DC01, AD, DNS and the shares work as before. If anything's wrong, restore `DC01-pre-m365`.
 - [ ] Once DC01 is confirmed healthy, delete the `DC01-pre-m365` snapshot
@@ -272,13 +272,13 @@ Do this **2–3 days before** the trial ends.
 
 ## Quick reference
 
-| Task | Where / command |
-|---|---|
-| Why was a sign-in blocked? | Entra → Sign-in logs → the entry → **Conditional Access** tab |
+| Task                       | Where / command                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| Why was a sign-in blocked? | Entra → Sign-in logs → the entry → **Conditional Access** tab                      |
 | Sign a user out everywhere | `Revoke-MgUserSignInSession -UserId <upn>` (needs scope `User.RevokeSessions.All`) |
-| MFA methods | Entra → user → **Authentication methods** |
-| Where did an email go? | Exchange admin center → Mail flow → **Message trace** |
-| Suspicious inbox rules | `Get-InboxRule -Mailbox <upn>` |
-| Did a change sync? | Entra → Cloud Sync → **Provisioning logs** |
-| Who changed this? | Entra → **Audit logs** |
-| Is it us or Microsoft? | Admin center → Health → **Service health** |
+| MFA methods                | Entra → user → **Authentication methods**                                          |
+| Where did an email go?     | Exchange admin center → Mail flow → **Message trace**                              |
+| Suspicious inbox rules     | `Get-InboxRule -Mailbox <upn>`                                                     |
+| Did a change sync?         | Entra → Cloud Sync → **Provisioning logs**                                         |
+| Who changed this?          | Entra → **Audit logs**                                                             |
+| Is it us or Microsoft?     | Admin center → Health → **Service health**                                         |
