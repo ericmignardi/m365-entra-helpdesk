@@ -78,22 +78,22 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ### 1.1 Start the trial
 
-- [ ] Go to Microsoft's **Business Premium** page (Canada) → **Try free for one month**. Use a personal email for contact, company name `Bayview Precision Fabrication (Lab)`.
-- [ ] Choose the tenant name and the first admin account `itadmin`. Save the password in your password manager.
-- [ ] Read the order summary: **$0 due today**, and note the date the trial ends in Lab values
+- [x] Go to Microsoft's **Business Premium** page (Canada) → **Try free for one month**. Use a personal email for contact, company name `Bayview Precision Fabrication (Lab)`.
+- [x] Choose the tenant name and the first admin account `itadmin`. Save the password in your password manager.
+- [x] Read the order summary: **$0 due today**, and note the date the trial ends in Lab values
 
 ### 1.2 Turn off recurring billing now
 
-- [ ] Admin center → **Billing → Your products** → Business Premium → **Edit recurring billing** → **Off** → Save
-- [ ] Put a calendar reminder on your phone for **3 days before** the end date
+- [x] Admin center → **Billing → Your products** → Business Premium → **Edit recurring billing** → **Off** → Save
+- [x] Put a calendar reminder on your phone for **3 days before** the end date
 - ✔ The product page shows an **expiry** date, not a renewal date. It still works until then.
 - 📸 `p1-01-trial-active.png` (crop out billing details)
 
 ### 1.3 Admin accounts
 
-- [ ] Create **`breakglass`**: cloud-only, no licence, **Global Administrator**, long random password in your password manager. Microsoft requires MFA for the admin portals even for emergency accounts, so register a method on it. A passkey is recommended.
-- [ ] Create **`adm-emignardi`**: cloud-only, no licence. Roles: **User Administrator, Authentication Administrator, License Administrator, Exchange Administrator, Teams Administrator, SharePoint Administrator, Security Reader, Reports Reader**
-- [ ] Sign in as each one and register MFA
+- [x] Create **`breakglass`**: cloud-only, no licence, **Global Administrator**, long random password in your password manager. Microsoft requires MFA for the admin portals even for emergency accounts, so register a method on it. A passkey is recommended.
+- [x] Create **`adm-emignardi`**: cloud-only, no licence. Roles: **User Administrator, Authentication Administrator, License Administrator, Exchange Administrator, Teams Administrator, SharePoint Administrator, Security Reader, Reports Reader**
+- [x] Sign in as each one and register MFA
 - ✔ `adm-emignardi` can open Users and Exchange, but can't add a Global Administrator
 - 📸 `p1-02-admin-roles.png`
 
@@ -101,7 +101,7 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ### 1.4 PowerShell on the host
 
-- [ ] In PowerShell (no admin needed):
+- [x] In PowerShell (no admin needed):
   ```powershell
   Install-Module ExchangeOnlineManagement -Scope CurrentUser
   Install-Module Microsoft.Graph.Users, Microsoft.Graph.Users.Actions, Microsoft.Graph.Groups, Microsoft.Graph.Identity.DirectoryManagement -Scope CurrentUser
@@ -111,7 +111,7 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
   ```
   The first connection asks for consent. Approve it once as `itadmin`.
 - ✔ Your cloud accounts are listed. The older `MSOnline` and `AzureAD` modules are retired; if a guide uses `Connect-MsolService`, it's out of date.
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
