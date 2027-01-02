@@ -205,16 +205,16 @@ Do this as `itadmin`, and keep a second browser signed in as `breakglass` while 
 
 > **Interview point:** "How would you roll out MFA without locking people out?" Pilot group, report-only, check the logs, exclude an emergency account, tell users first, then turn it on in stages.
 
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
 ## Phase 5: Email protection and evidence · ~0.5 day
 
-- [ ] Defender portal → **Email & collaboration → Policies & rules → Threat policies → Preset security policies** → turn on **Standard protection** for all recipients
-- [ ] As `itadmin`: Defender portal → **Permissions → Email & collaboration roles → Quarantine Administrator** → add `adm-emignardi`, so you can release messages in M365-005
-- [ ] Learn where the evidence lives **before** you need it: Exchange **Message trace**, Defender **Quarantine**, Entra **Sign-in logs** and **Audit logs**
-- [ ] Try them from PowerShell:
+- [x] Defender portal → **Email & collaboration → Policies & rules → Threat policies → Preset security policies** → turn on **Standard protection** for all recipients
+- [x] As `itadmin`: Defender portal → **Permissions → Email & collaboration roles → Quarantine Administrator** → add `adm-emignardi`, so you can release messages in M365-005
+- [x] Learn where the evidence lives **before** you need it: Exchange **Message trace**, Defender **Quarantine**, Entra **Sign-in logs** and **Audit logs**
+- [x] Try them from PowerShell:
   ```powershell
   Connect-ExchangeOnline -UserPrincipalName adm-emignardi@<tenant>.onmicrosoft.com
   Get-MessageTraceV2 -RecipientAddress schen@<tenant>.onmicrosoft.com -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date)
@@ -224,7 +224,7 @@ Do this as `itadmin`, and keep a second browser signed in as `breakglass` while 
   ```
 - ✔ You can find your own Phase 3 test email in message trace, in both the portal and PowerShell
 - 📸 `p5-01-message-trace.png`
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
