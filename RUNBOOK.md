@@ -159,24 +159,24 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ## Phase 3: Licences, mail, Teams and files · ~1 day
 
-- [ ] Set **Usage location = Canada** on every user (users can't be licensed without it):
+- [x] Set **Usage location = Canada** on every user (users can't be licensed without it):
   ```powershell
   Connect-MgGraph -Scopes "User.ReadWrite.All"
   Get-MgUser -All -Property Id,UserPrincipalName,UsageLocation |
     Where-Object { -not $_.UsageLocation } |
     ForEach-Object { Update-MgUser -UserId $_.Id -UsageLocation "CA" }
   ```
-- [ ] Create the cloud security group **`SG-M365-BusinessPremium`** and add the staff accounts
-- [ ] Admin center → **Billing → Licenses → Microsoft 365 Business Premium → Groups** → assign to that group
+- [x] Create the cloud security group **`SG-M365-BusinessPremium`** and add the staff accounts
+- [x] Admin center → **Billing → Licenses → Microsoft 365 Business Premium → Groups** → assign to that group
 - ✔ Each user's licence shows as inherited from the group. After a few minutes, mailboxes exist.
-- [ ] Exchange admin center:
-  - [ ] Shared mailbox **`quotes`**: Sarah and Priya get **Read and manage (Full Access)** _and_ **Send as**
-  - [ ] Distribution list **`shopfloor`**: Mike (owner), Dan
-- [ ] Teams: create the team **Bayview Quotes** (Sarah owner; Priya and Karen members), channels `Quotes` and `Customer drawings`. Upload 2–3 made-up files, including `Quote-Tracker.xlsx`, and edit it a few times so it has version history.
-- [ ] Send a test email from your personal address to `schen@` and to `quotes@`, and reply to each
+- [x] Exchange admin center:
+  - [x] Shared mailbox **`quotes`**: Sarah and Priya get **Read and manage (Full Access)** _and_ **Send as**
+  - [x] Distribution list **`shopfloor`**: Mike (owner), Dan
+- [x] Teams: create the team **Bayview Quotes** (Sarah owner; Priya and Karen members), channels `Quotes` and `Customer drawings`. Upload 2–3 made-up files, including `Quote-Tracker.xlsx`, and edit it a few times so it has version history.
+- [x] Send a test email from your personal address to `schen@` and to `quotes@`, and reply to each
 - ✔ Mail works both ways, including a reply sent **from** `quotes@`
 - 📸 `p3-01-group-licensing.png` · `p3-02-shared-mailbox.png` · `p3-03-teams-files.png`
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
