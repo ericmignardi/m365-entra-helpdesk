@@ -121,22 +121,22 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ### 2.1 Install the agent on DC01
 
-- [ ] Sign in to `entra.microsoft.com` **as `itadmin`** (needs at least Hybrid Identity Administrator) → **Entra Connect → Cloud Sync → Agents → Download on-premises agent**
-- [ ] Copy it to DC01 and run it as `BAYVIEW\adm-emignardi`. Sign in as `itadmin`, choose **Create gMSA**, add the domain `bayview.internal`, Confirm.
+- [x] Sign in to `entra.microsoft.com` **as `itadmin`** (needs at least Hybrid Identity Administrator) → **Entra Connect → Cloud Sync → Agents → Download on-premises agent**
+- [x] Copy it to DC01 and run it as `BAYVIEW\adm-emignardi`. Sign in as `itadmin`, choose **Create gMSA**, add the domain `bayview.internal`, Confirm.
 - ✔ Portal: the agent is **active**. DC01 → `services.msc`: _Microsoft Azure AD Connect Provisioning Agent_ and its _Updater_ are **Running**.
 - 📸 `p2-01-agent-active.png`
 
 ### 2.2 Configure what syncs
 
-- [ ] Cloud Sync → **New configuration → AD to Microsoft Entra ID sync** → `bayview.internal`, **password hash sync on**
-- [ ] **Scoping filters → Selected organizational units**, add these three:
+- [x] Cloud Sync → **New configuration → AD to Microsoft Entra ID sync** → `bayview.internal`, **password hash sync on**
+- [x] **Scoping filters → Selected organizational units**, add these three:
   ```
   OU=Users,OU=Bayview,DC=bayview,DC=internal
   OU=Groups,OU=Bayview,DC=bayview,DC=internal
   OU=Disabled Users,OU=Bayview,DC=bayview,DC=internal
   ```
-- [ ] **Not** in scope: `Admin Accounts` and `Service Accounts`. A cloud compromise shouldn't reach domain admins, or the reverse.
-- [ ] Use **Provision on demand** with Sarah Chen's distinguished name first, then enable the configuration
+- [x] **Not** in scope: `Admin Accounts` and `Service Accounts`. A cloud compromise shouldn't reach domain admins, or the reverse.
+- [x] Use **Provision on demand** with Sarah Chen's distinguished name first, then enable the configuration
 - ✔ Sarah appears in Entra → Users with **On-premises sync enabled: Yes**
 - ✔ Her sign-in name is `schen@<tenant>.onmicrosoft.com`. `bayview.internal` can't be verified on the internet, so Entra uses the tenant's own domain instead.
 - ✔ Sarah signs in at `office.com` with her **normal AD password**
@@ -146,14 +146,14 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 ### 2.3 Prove how it behaves
 
-- [ ] Change Priya's job title in **AD** → wait a few minutes → it changes in Entra
-- [ ] Try to change it in **Entra** → the field is read-only
+- [x] Change Priya's job title in **AD** → wait a few minutes → it changes in Entra
+- [x] Try to change it in **Entra** → the field is read-only
 - 📸 `p2-05-source-of-authority.png`
 
 **If it won't work:** setup sign-in window blank → turn off IE Enhanced Security for admins in Server Manager. Agent inactive → DC01's clock, DNS and outbound 443. gMSA error → `Get-KdsRootKey` on DC01 (no key means `Add-KdsRootKey -EffectiveTime ((Get-Date).AddHours(-10))`, a lab-only shortcut). User skipped → Cloud Sync → **Provisioning logs**.
 **Still stuck after one full day?** Use the fallback in [samples/](samples/README.md), write down why in Lessons learned, and move on. Tickets 001, 003 and 010 have a cloud-only variation in their hints.
 
-- [ ] `git push`
+- [x] `git push`
 
 ---
 
