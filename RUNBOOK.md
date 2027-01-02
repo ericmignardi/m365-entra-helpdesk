@@ -184,10 +184,10 @@ Behind schedule? Cut in this order: stretch goals → M365-009 → M365-006 → 
 
 Do this as `itadmin`, and keep a second browser signed in as `breakglass` while you work.
 
-- [ ] Entra → **Authentication methods → Policies**: enable **Microsoft Authenticator** and **Temporary Access Pass**
-- [ ] **Password reset → Properties**: **Selected** → a new group `SG-SSPR` with all staff
-- [ ] Entra → Overview → Properties → **Security defaults → Disabled** (reason: using Conditional Access). Go straight on to the next step, because the tenant is less protected in between.
-- [ ] Create these Conditional Access policies. **Exclude `breakglass` from all of them. Set each to Report-only first.**
+- [x] Entra → **Authentication methods → Policies**: enable **Microsoft Authenticator** and **Temporary Access Pass**
+- [x] **Password reset → Properties**: **Selected** → a new group `SG-SSPR` with all staff
+- [x] Entra → Overview → Properties → **Security defaults → Disabled** (reason: using Conditional Access). Go straight on to the next step, because the tenant is less protected in between.
+- [x] Create these Conditional Access policies. **Exclude `breakglass` from all of them. Set each to Report-only first.**
 
 | Policy                       | Users                 | Condition                                                             | Control     |
 | ---------------------------- | --------------------- | --------------------------------------------------------------------- | ----------- |
@@ -196,10 +196,10 @@ Do this as `itadmin`, and keep a second browser signed in as `breakglass` while 
 | `BAY-CA03 Block legacy auth` | All users             | Client apps: Exchange ActiveSync + Other                              | Block       |
 | `BAY-CA04 Allowed countries` | `kwalsh` only (pilot) | Any location except the named location **Allowed countries** (Canada) | Block       |
 
-- [ ] Use the **What If** tool for Sarah, `adm-emignardi` and `breakglass`
-- [ ] Sign in as Sarah, then open her entry in **Sign-in logs → Report-only** and confirm the result you expected
-- [ ] Turn the policies **On** one at a time, testing after each
-- [ ] Register MFA for Sarah, Karen and Dan (your phone can hold all of them)
+- [x] Use the **What If** tool for Sarah, `adm-emignardi` and `breakglass`
+- [x] Sign in as Sarah, then open her entry in **Sign-in logs → Report-only** and confirm the result you expected
+- [x] Turn the policies **On** one at a time, testing after each
+- [x] Register MFA for Sarah, Karen and Dan (your phone can hold all of them)
 - ✔ Sarah is asked for MFA. `breakglass` can still sign in.
 - 📸 `p4-01-ca-policies.png` · `p4-02-what-if.png` · `p4-03-report-only-result.png`
 
